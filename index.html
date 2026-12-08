@@ -1225,17 +1225,43 @@ body.v-apt .foot{background:#0f1814}
 .mf-tabs{display:none}
 @media (max-width:760px){
  .ap-col2 .ap-hosp{order:3;margin-top:0 !important;padding-top:0 !important}
- .ap-col2 > p:not(.ap-hosp){order:4;margin-top:14px}
  .ap-two2 .ap-col2.cw .ap-hosp{color:#b9d39c !important}.ap-two2 .ap-col2.ca .ap-hosp{color:#f0b592 !important}
  .mf-tabs{display:flex;grid-column:1/-1;margin:18px 0 22px;border:1px solid rgba(233,236,228,.28)}
  .mf-tabs button{flex:1;padding:13px 0;background:none;border:0;font:inherit;font-size:15px;color:#c9d0c6;cursor:pointer}
  .mf-tabs button[aria-selected=true]{background:#f2eadd;color:#2b1c12}
  .ap-meals{margin-top:0 !important}.ap-meals .ap-meal{display:none}.ap-meals .ap-meal.on{display:block}
  .ap-diff{display:none}
- .ap-two2 .ap-col2{display:none;margin-top:0 !important}.ap-two2 .ap-col2.on{display:flex}.ap-two2 .ap-col2 h3{display:none}
  .ap-why-t.fd{max-height:9em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent);cursor:pointer}
  .ap-why-t.fd.open{max-height:none;-webkit-mask-image:none;mask-image:none;cursor:auto}
 }
+</style><style id="ap-about">
+.ap-about{padding:clamp(64px,11vh,120px) 0 0}
+.ab-card{grid-column:1/-1;display:grid;grid-template-columns:6fr 7fr;column-gap:clamp(32px,4.5vw,72px);row-gap:22px;align-items:start;background:#f2eadd;color:#33241a;border-top:4px solid #b4552f;padding:clamp(36px,5vw,64px) clamp(28px,5vw,72px);box-shadow:0 22px 50px rgba(0,0,0,.32)}
+.ab-k{grid-column:1/-1;margin:0;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.08em;color:#a0623f}
+.ab-h{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(25px,2.4vw,35px);line-height:1.5;color:#2b1c12;word-break:keep-all}
+.ab-f{margin:6px 0 0}
+.ab-f div{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:16px 0;border-top:1px solid rgba(51,36,26,.16)}
+.ab-f div:last-child{border-bottom:1px solid rgba(51,36,26,.16)}
+.ab-f dt{font-family:var(--serif);font-size:18px;color:#a0623f;line-height:1.6}
+.ab-f dd{margin:0;font-size:15.5px;line-height:1.7;color:#33241a}
+.ap-about + .ap-hw{padding-top:clamp(72px,12vh,130px)}
+@media (max-width:860px){.ab-card{grid-template-columns:1fr;padding:30px 22px}.ab-f div{grid-template-columns:84px 1fr;gap:12px;padding:14px 0}.ab-f dt{font-size:16px}.ab-f dd{font-size:14.5px}}
+.msum{display:none}
+@media (max-width:760px){.mlong{display:none !important}.msum{display:block}
+ .ap-why-t .msum{margin:0;font-size:16px;line-height:1.95;color:#c9d0c6}
+ .ap-col2 .msum{order:4;margin:12px 0 0;font-size:15px;line-height:1.85;color:#c9d0c6}
+ .ap-two2 .ap-col2+.ap-col2{margin-top:48px !important}}
+</style><style id="two-deco">
+.ap-two2 .ap-col2{background:#1f2e27;border-top:4px solid #7f9a6a;padding:0 0 30px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.ap-two2 .ap-col2.ca{border-top-color:#b4552f}
+.ap-two2 .ap-col2 figure{margin:0 0 26px;padding:0;border:0;background:none}
+.ap-two2 .ap-col2 > *:not(figure){margin-left:clamp(22px,2.6vw,36px);margin-right:clamp(22px,2.6vw,36px)}
+.ap-two2 .c-k{display:block;margin-bottom:8px;font-size:13px;letter-spacing:.06em;color:#b9d39c}
+.ap-two2 .ca .c-k{color:#f0b592}
+.ap-two2 .ap-col2 h3{margin-bottom:16px}
+.ap-two2 .ap-col2 .ap-hosp{border-top:1px solid rgba(233,236,228,.14);margin-top:auto;padding-top:22px}
+.ap-two2 .grid{column-gap:clamp(20px,2.4vw,36px)}
+@media (max-width:760px){.ap-two2 .ap-col2{padding-bottom:24px}.ap-two2 .ap-col2 .ap-hosp{border-top:0;padding-top:0 !important}.ap-two2 .ap-col2 h3{margin-bottom:10px}}
 </style></head>
 <body>
 
@@ -1474,23 +1500,28 @@ body.v-apt .foot{background:#0f1814}
   <div class="ap-why" id="ap-intro"><div class="grid">
     <h2>숲에 살던 사람이, <br>가장 번화한 거리에서</h2>
     <div class="ap-why-t">
-      <p>APT Pub은 《나는 왜 무료했을까》의 저자가 운영하는 레스토랑입니다. 이 사이트에서 APT Pub을 소개하는 이유는 그것만이 아닙니다.</p>
-      <p>월든의 철학은 숲속에서만 가능한 특별한 생활 방식이 아닙니다. 도시의 식탁에서도 다른 형태로 이어집니다. 숲에 살던 사람이 가장 번화한 도심에서 레스토랑을 운영한다는 모순은, 오히려 월든1.5가 말하는 삶과 닮아 있습니다.</p>
-      <p class="ap-why-b">삶의 밀도를 낮춘다는 것이 반드시 문명이나 도시를 거부한다는 뜻은 아닙니다. 도시의 삶을 계속 살아가면서도, 그 안에서 자신만의 속도와 방식을 선택할 수 있습니다.</p>
+      <p class="msum">APT Pub은 《나는 왜 무료했을까》의 저자가 운영하는 레스토랑입니다. 숲에서 살던 사람이 도심에서 식당을 하는 일은 모순처럼 보이지만, 도시를 떠나지 않고도 자신만의 속도를 고를 수 있다는 이 책의 생각과 닮아 있습니다.</p>
+      <p class="mlong">APT Pub은 《나는 왜 무료했을까》의 저자가 운영하는 레스토랑입니다. 이 사이트에서 APT Pub을 소개하는 이유는 그것만이 아닙니다.</p>
+      <p class="mlong">월든의 철학은 숲속에서만 가능한 특별한 생활 방식이 아닙니다. 도시의 식탁에서도 다른 형태로 이어집니다. 숲에 살던 사람이 가장 번화한 도심에서 레스토랑을 운영한다는 모순은, 오히려 월든1.5가 말하는 삶과 닮아 있습니다.</p>
+      <p class="ap-why-b mlong">삶의 밀도를 낮춘다는 것이 반드시 문명이나 도시를 거부한다는 뜻은 아닙니다. 도시의 삶을 계속 살아가면서도, 그 안에서 자신만의 속도와 방식을 선택할 수 있습니다.</p>
     </div>
   </div></div>
   <div class="ap-two2"><div class="grid">
     <h2>두 개의 식탁</h2>
     <div class="ap-col2 cw">
       <figure><img src="img/t-grill.jpg" alt="돌 화덕의 불 양옆 석쇠에 올린 고기와 나무 탁자" loading="lazy"></figure>
+      <span class="c-k">숲의 식탁</span>
       <h3>월든에서는</h3>
-      <p>불을 피우는 일부터 요리의 일부입니다. 불 앞에서 직접 굽고, 그 모습을 보여 주고, 나무 식기를 사용해 음식에 야생의 감각을 더합니다. 음식을 먹는 일뿐 아니라 음식이 만들어지는 과정까지 경험하는 곳이지요.</p>
+      <p class="mlong">불을 피우는 일부터 요리의 일부입니다. 불 앞에서 직접 굽고, 그 모습을 보여 주고, 나무 식기를 사용해 음식에 야생의 감각을 더합니다. 음식을 먹는 일뿐 아니라 음식이 만들어지는 과정까지 경험하는 곳이지요.</p>
+      <p class="msum">불 앞에서 직접 굽고 나무 식기에 담아, 음식이 만들어지는 과정까지 함께 경험하는 곳입니다.</p>
       <p class="ap-hosp">월든은 음식이 만들어지는 시간을 <br>함께 경험하는 환대에 가깝습니다.</p>
     </div>
     <div class="ap-col2 ca">
       <figure><img src="img/apt-plate.jpg" alt="흰 접시에 썰어 올리고 허브 소스를 얹은 아사도" loading="lazy"></figure>
+      <span class="c-k">도시의 식탁</span>
       <h3>APT Pub에서는</h3>
-      <p>불을 전면에 드러내지 않습니다. 대신 월든에서 구워 온 아사도를 메인으로 내놓습니다. 사기 그릇과 반짝이는 유리 와인잔, 그리고 뷔프 부르기뇽이나 스프 커리처럼 실내 조리의 장점을 살린 섬세한 음식들을 계절마다 달리해 냅니다. 한 끼를 이야기가 있는 순서로 구성하고, 와인과 함께 천천히 식사하며 도시의 일상에서 잠시 여유를 누리는 곳입니다.</p>
+      <p class="mlong">불을 전면에 드러내지 않습니다. 대신 월든에서 구워 온 아사도를 메인으로 내놓습니다. 사기 그릇과 반짝이는 유리 와인잔, 그리고 뷔프 부르기뇽이나 스프 커리처럼 실내 조리의 장점을 살린 섬세한 음식들을 계절마다 달리해 냅니다. 한 끼를 이야기가 있는 순서로 구성하고, 와인과 함께 천천히 식사하며 도시의 일상에서 잠시 여유를 누리는 곳입니다.</p>
+      <p class="msum">불을 드러내지 않고, 월든에서 구워 온 아사도와 계절 음식을 코스로 냅니다. 와인과 함께 천천히 머무는 곳입니다.</p>
       <p class="ap-hosp">APT Pub은 음식을 통해 머무는 시간을 <br>누리게 하는 환대에 가깝습니다.</p>
     </div>
     <p class="ap-diff">흥미로운 것은 두 공간의 차이가 단순히 음식의 종류나 분위기에 있지 않다는 점입니다. 하나는 불과 조리의 과정을 드러내고, 다른 하나는 그 과정을 정돈해 식탁 위에 올려놓습니다. 하나는 야생의 감각을, 다른 하나는 도시의 세련된 감각을 사용합니다.</p>
@@ -1499,12 +1530,21 @@ body.v-apt .foot{background:#0f1814}
     <h2><span>두 공간 모두 손님에게 </span><span>서두르지 않아도 되는 시간을 내어줍니다.</span></h2>
     <p><span>좋은 음식은 복잡한 조리법에서 나오지 않습니다. </span><span>좋은 재료와 그것을 나누려는 마음에서 나옵니다.</span></p>
   </div></div>
+  <div class="ap-about"><div class="grid"><div class="ab-card">
+    <h2 class="ab-k">소개</h2>
+    <p class="ab-h">APT는 A Place to Treat,<br>환대의 공간이라는 뜻입니다.</p>
+    <dl class="ab-f">
+      <div><dt>예약제</dt><dd>음식과 음악, 사람이 만나는 예약제 레스토랑입니다.</dd></div>
+      <div><dt>아사도</dt><dd>아사도를 메인으로 둡니다.</dd></div>
+      <div><dt>계절 코스</dt><dd>계절마다 달라지는 음식을 코스로 냅니다.</dd></div>
+      <div><dt>좋은 재료</dt><dd>기술을 내세우기보다 좋은 재료를 단순하게 요리합니다.</dd></div>
+    </dl>
+  </div></div></div>
   <div class="ap-hw"><div class="grid">
     <div class="ap-hw-t"><h3>환대란,<br>당신이 편안해질 때까지<br>곁에 있는 것입니다.</h3><p>처음 오는 손님도, 오랜 단골도 같은 온기로 맞이하는 것이 이 공간의 약속입니다.</p></div>
     <ul class="ap-apt"><li class="on" tabindex="0"><i>A</i><div><b>맞이함 <span lang="fr">Accueil</span></b>문을 여는 순간부터 환대가 시작됩니다</div></li><li tabindex="0"><i>P</i><div><b>나눔 <span lang="fr">Partage</span></b>음식과 이야기, 음악을 함께 나눕니다</div></li><li tabindex="0"><i>T</i><div><b>대접함 <span lang="fr">Traiter</span></b>당신이 특별하다는 것을 느끼게 합니다</div></li></ul>
   </div></div>
   <div class="ap-pair"><div class="grid">
-    <div class="ap-in"><h2>소개</h2><div class="ap-tx"><p>APT는 A Place to Treat, 환대의 공간이라는 뜻입니다. 음식과 음악, 사람이 만나는 예약제 레스토랑입니다. 아사도를 메인으로 두고, 계절마다 달라지는 음식을 코스로 냅니다. 기술을 내세우기보다 좋은 재료를 단순하게 요리합니다.</p></div></div>
     <div class="ap-half"><h2>공간</h2><div class="ap-mo r"><img class="w" src="img/apt-room1.jpg" alt="와인잔과 접시가 놓인 식탁과 책장이 있는 실내" loading="lazy"><img class="w" src="img/apt-room2.jpg" alt="체크무늬 바닥과 짙은 벽의 실내, 창에 적힌 APT Pub" loading="lazy"><img src="img/apt-r3.jpg" alt="액자가 걸린 벽과 체크무늬 바닥의 실내" loading="lazy"><img src="img/apt-r4.jpg" alt="책과 병이 놓인 선반과 바 자리" loading="lazy"><img src="img/apt-r5.jpg" alt="탁자 위의 작은 등과 촛불" loading="lazy"></div></div>
     <div class="ap-half"><h2>음식</h2><div class="ap-mo f"><img class="w" src="img/apt-board.jpg" alt="통째로 구운 아사도를 나무판에 받쳐 든 모습" loading="lazy"><img class="w" src="img/apt-plate.jpg" alt="흰 접시에 썰어 올리고 허브 소스를 얹은 아사도" loading="lazy"><img src="img/apt-tartare.jpg" alt="소고기 타르타르와 샐러드" loading="lazy"><img src="img/apt-bourg.jpg" alt="뷔프 부르기뇽" loading="lazy"><img src="img/apt-curry.jpg" alt="채소를 곁들인 스프 커리" loading="lazy"><img src="img/apt-salad.jpg" alt="토마토를 올린 양상추 샐러드" loading="lazy"><img src="img/apt-ceviche.jpg" alt="허브를 올린 연어 세비체" loading="lazy"><img src="img/apt-d3.jpg" alt="양파를 올린 소시지" loading="lazy"><img src="img/apt-d5.jpg" alt="새우와 허브 소스" loading="lazy"><img src="img/apt-d6.jpg" alt="쪽파를 올린 파스타" loading="lazy"><img src="img/apt-d1.jpg" alt="달걀과 딸기를 올린 샐러드" loading="lazy"><img src="img/apt-d2.jpg" alt="허브 소스를 얹어 길게 썰어 낸 고기" loading="lazy"></div></div>
   </div></div>
@@ -1939,9 +1979,9 @@ function tabs(before,names,cb){var t=document.createElement('div');t.className='
  names.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i?'false':'true');b.textContent=n;
  b.onclick=function(){[].forEach.call(t.children,function(x,j){x.setAttribute('aria-selected',j===i)});cb(i)};t.appendChild(b)});before.parentNode.insertBefore(t,before);}
 var cols=[].slice.call(document.querySelectorAll('.ap-two2 .ap-col2'));
-if(cols.length==2){cols[0].classList.add('cw','on');cols[1].classList.add('ca');tabs(cols[0],['월든','APT Pub'],function(i){cols.forEach(function(c,j){c.classList.toggle('on',j===i)})});}
+
 var m=document.querySelector('.ap-meals');if(m){var ms=[].slice.call(m.querySelectorAll('.ap-meal'));ms[0].classList.add('on');
  tabs(m,ms.map(function(x){return x.querySelector('h3').firstChild.textContent.trim()}),function(i){ms.forEach(function(y,j){y.classList.toggle('on',j===i)})});}
-var w=document.querySelector('.ap-why-t');if(w){w.classList.add('fd');w.addEventListener('click',function(){w.classList.add('open')});}
+
 })();</script></body>
 </html>
