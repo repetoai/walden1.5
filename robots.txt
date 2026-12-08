@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://walden1-5.vercel.app/sitemap.xml
