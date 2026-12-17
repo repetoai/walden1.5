@@ -1262,7 +1262,7 @@ body.v-apt .foot{background:#0f1814}
 .ap-two2 .ap-col2 .ap-hosp{border-top:1px solid rgba(233,236,228,.14);margin-top:auto;padding-top:22px}
 .ap-two2 .grid{column-gap:clamp(20px,2.4vw,36px)}
 @media (max-width:760px){.ap-two2 .ap-col2{padding-bottom:24px}.ap-two2 .ap-col2 .ap-hosp{border-top:0;padding-top:0 !important}.ap-two2 .ap-col2 h3{margin-bottom:10px}}
-</style><style id="buy-pub">.rd-buy2 .bu-pub{grid-column:span 6}@media (max-width:860px){.rd-buy2 .bu-pub{grid-column:1/-1}}</style><style id="cover3d">.rd-cover{mix-blend-mode:normal !important;filter:drop-shadow(0 18px 28px rgba(0,0,0,.25))}</style><style id="hero-fit">@media (max-width:760px){.hero{height:100svh;height:var(--h0,100svh) !important;min-height:0 !important}}</style><style id="cover-size">.rd-cover{width:min(100%,280px) !important}@media (max-width:860px){.rd-cover{width:min(66vw,300px) !important;margin:0 0 18px}}</style><style id="mob-perf">@media (max-width:760px){.sb{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;display:none !important}}</style></head>
+</style><style id="buy-pub">.rd-buy2 .bu-pub{grid-column:span 6}@media (max-width:860px){.rd-buy2 .bu-pub{grid-column:1/-1}}</style><style id="cover3d">.rd-cover{mix-blend-mode:normal !important;filter:drop-shadow(0 18px 28px rgba(0,0,0,.25))}</style><style id="hero-fit">@media (max-width:760px){.hero{height:100svh;height:var(--h0,100svh) !important;min-height:0 !important}}</style><style id="cover-size">.rd-cover{width:min(100%,280px) !important}@media (max-width:860px){.rd-cover{width:min(66vw,300px) !important;margin:0 0 18px}}</style><style id="mob-perf">@media (max-width:760px){.sb{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;display:none !important}}</style><script>window.__PRETTY=true</script></head>
 <body><script id="hero-fitjs">(function(){if(!matchMedia('(max-width:760px)').matches)return;/* 처음 보이는 화면 높이로 한 번만 고정. 주소창이 들어가도 다시 계산하지 않고, 가로세로 전환 때만 다시 잰다 */
 var r=document.documentElement,w=innerWidth;r.style.setProperty('--h0',innerHeight+'px');
 addEventListener('resize',function(){if(Math.abs(innerWidth-w)>40){w=innerWidth;r.style.setProperty('--h0',innerHeight+'px')}},{passive:true});})();</script>
@@ -1861,12 +1861,16 @@ function drawRoots(){
 (function(){
   var cur=null,busy=false,calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,nav=document.getElementById('nav'),
       cv=document.createElement('div');cv.className='vw-c';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
-  function read(){var h=location.hash.replace('#',''),sub=h.indexOf('ap-')===0;return {h:h,sub:sub,v:(h==='aptpub'||sub)?'apt':h==='reader'?'rdr':''};}
+  function read(){var h=location.hash.replace('#',''),p=location.pathname;if(!h&&window.__PRETTY){if(/^\/apt\/?/.test(p))h='aptpub';else if(/^\/reader\/?/.test(p))h='reader';}var sub=h.indexOf('ap-')===0;return {h:h,sub:sub,v:(h==='aptpub'||sub)?'apt':h==='reader'?'rdr':''};}
   function apply(o,first){cur=o.v;document.body.classList.toggle('v-apt',o.v==='apt');document.body.classList.toggle('v-rdr',o.v==='rdr');
     window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('viewchange'));
     if(o.v){window.scrollTo(0,0);if(o.sub){var e1=document.getElementById(o.h);if(e1)e1.scrollIntoView();}}
     else if(!first){var t=document.getElementById(o.h||'top');if(t)t.scrollIntoView();}
-    window.dispatchEvent(new Event('scroll'));}
+    window.dispatchEvent(new Event('scroll'));syncUrl(o);}
+  // 배포 사이트에서는 주소창을 /apt/, /reader/ 로 바꿔 두어, 그대로 복사해 공유하면 맞는 미리보기가 뜨게 한다
+  function syncUrl(o){if(!window.__PRETTY||!history.replaceState)return;
+    var b=o.v==='apt'?'/apt/':o.v==='rdr'?'/reader/':'/',x=(o.v==='apt'&&o.sub)?'#'+o.h:(o.v===''&&o.h&&o.h!=='top'&&o.h!=='aptpub'&&o.h!=='reader')?'#'+o.h:'',u=b+x;
+    if(location.pathname+location.hash!==u)history.replaceState(null,'',u);}
   function go(first){var o=read();
     if(o.v===cur){if(o.sub){var e0=document.getElementById(o.h);if(e0)e0.scrollIntoView();}return;}
     if(first||calm||!cv.animate||busy){apply(o,first);return;}
@@ -1879,7 +1883,7 @@ function drawRoots(){
       cv.animate([{transform:'translateX(0)'},{transform:'translateX('+(-d*108)+'%)'}],{duration:window.innerWidth<=760?360:480,delay:window.innerWidth<=760?50:90,easing:ease,fill:'forwards'}).onfinish=function(){cv.style.display='none';busy=false;var n=read();if(n.v!==cur||n.sub)go(false);};
     };
   }
-  window.addEventListener('hashchange',function(){go(false);});go(true);
+  window.addEventListener('hashchange',function(){go(false);});window.addEventListener('popstate',function(){go(false);});go(true);
 })();
 </script>
 <script>
